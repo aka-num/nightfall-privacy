@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for the Nightfall Chrome extension.">
+  <title>Privacy Policy | Nightfall</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfaf7;
+      --ink: #262520;
+      --secondary: #56534c;
+      --line: #d9d4cd;
+      --link: #684119;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #171a20;
+        --ink: #f2ede6;
+        --secondary: #c0b9ae;
+        --line: #3c3f45;
+        --link: #f3c597;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 7vw, 5rem) 1.5rem 4rem;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 7vw, 3rem);
+      line-height: 1.12;
+      margin: 0 0 0.5rem;
+    }
+    h2 { font-size: 1.2rem; line-height: 1.35; margin: 1.65rem 0 0.45rem; }
+    p { margin: 0 0 0.8rem; }
+    p:last-child { margin-bottom: 0; }
+    .meta { color: var(--secondary); }
+    a { color: var(--link); text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Nightfall Privacy Policy</h1>
+      <p class="meta">Chrome extension · Effective <time datetime="2026-12-03">December 3, 2026</time></p>
+    </header>
+
+    <p>Nightfall applies a customizable dark theme to websites you allow it to access. The extension processes website styles on your device.</p>
+
+    <h2>Website access</h2>
+    <p>Nightfall reads computed styles on authorized HTTP and HTTPS pages to adjust colors such as text, backgrounds, borders, and gradients. It uses the current site's hostname to apply and display your site-specific settings.</p>
+
+    <h2>Local storage and retention</h2>
+    <p>Nightfall saves your theme preferences, schedule, and site-specific settings using Chrome's local extension storage. If you save a setting for a site, Nightfall stores the site's hostname with that setting. Nightfall does not keep a history of webpages you visit.</p>
+    <p>Settings stay in your browser until you clear them in the extension or uninstall it. You can manage the websites Nightfall can access in Chrome's extension settings.</p>
+
+    <h2>Data transmission and sharing</h2>
+    <p>Nightfall does not send webpage content, site settings, or browsing activity to a server. It does not use analytics or advertising trackers, sell user data, or share user data with third parties.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions, open an issue in <a id="repository-issues">the GitHub repository that hosts this policy</a>. Please keep personal information out of public issues.</p>
+  </main>
+  <script>
+    const owner = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+    if (owner) {
+      const [directory] = location.pathname.split("/").filter(Boolean);
+      const project = directory && !directory.endsWith(".html") ? directory : location.hostname;
+      document.querySelector("#repository-issues").href =
+        "https://github.com/" + owner[1] + "/" + encodeURIComponent(project) + "/issues/new";
+    }
+  </script>
+</body>
+</html>
